@@ -20,7 +20,8 @@
       --teal-main: #0d9488;
       --teal-light: #ccfbf1;
       --teal-bg: #f0fdfa;
-      --purple-main: #7e22ce;
+      --purple-dark: #7e22ce;
+      --purple-main: #9333ea;
       --purple-bg: #faf5ff;
       --purple-border: #e9d5ff;
       --coral-main: #f97316;
@@ -163,7 +164,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px 12px;
+      padding: 12px 14px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
@@ -181,7 +182,7 @@
     }
 
     .stat-label {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
@@ -189,7 +190,7 @@
     }
 
     .stat-value {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--text-main);
       margin-top: 4px;
@@ -201,69 +202,29 @@
     }
 
     .stat-box.personal-box .stat-value {
-      color: var(--purple-main);
+      color: var(--purple-dark);
     }
 
     /* ==========================================================================
-       BUDGET VS PERSONAL SPENDS CARD
+       BUDGET TRACKERS (PERSONAL & TRIP)
        ========================================================================== */
-    .diff-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
+    .diff-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-bottom: 4px;
     }
 
-    .diff-subtitle {
-      font-size: 0.84rem;
+    .diff-amount.over {
+      color: var(--danger);
+    }
+
+    .diff-note {
+      font-size: 0.86rem;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
 
-    .diff-value {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--teal-dark);
-    }
-
-    .diff-value.over {
-      color: var(--danger);
-    }
-
-    .mini-progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 6px;
-    }
-
-    .mini-progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: var(--purple-main);
-      transition: width 0.35s ease, background-color 0.35s ease;
-    }
-
-    .mini-progress-fill.danger {
-      background: var(--danger);
-    }
-
-    .diff-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    /* ==========================================================================
-       BUDGET TRACKER
-       ========================================================================== */
     .budget-top {
       display: flex;
       justify-content: space-between;
@@ -300,6 +261,7 @@
       transition: width 0.35s ease, background-color 0.35s ease;
     }
 
+    .progress-fill.personal-fill { background: var(--purple-main); }
     .progress-fill.warn { background: var(--amber); }
     .progress-fill.danger { background: var(--danger); }
 
@@ -786,7 +748,6 @@
       cursor: pointer;
     }
 
-    /* Mobile stacked horizontal stat cards (matches original layout) */
     @media (max-width: 420px) {
       .stats-grid {
         grid-template-columns: 1fr;
@@ -847,25 +808,33 @@
     </section>
 
     <!-- ======================================================================
-         1B. BUDGET VS PERSONAL SPENDS
+         1B. EDITABLE PERSONAL BUDGET − PERSONAL SPENDS
          ====================================================================== -->
-    <section class="card" aria-label="Budget versus personal spends">
-      <div class="diff-header">
+    <section class="card" aria-label="Personal budget tracker">
+      <div class="card-header">
         <h2 class="card-title">⚖️ Budget − Personal Spends</h2>
-        <span class="diff-value" id="statBudgetVsPersonal">₹45,000 left</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="togglePersonalBudgetEditBtn">Edit Budget</button>
       </div>
-      <div class="diff-subtitle" id="budgetVsPersonalNote">Budget (₹45,000) − Personal (₹0)</div>
-      <div class="mini-progress-track">
-        <div class="mini-progress-fill" id="personalProgressBar"></div>
+      <div class="diff-amount" id="statBudgetVsPersonal">₹45,000 left</div>
+      <div class="diff-note" id="budgetVsPersonalNote">Budget (₹45,000) − Personal (₹0)</div>
+      <div class="progress-track">
+        <div class="progress-fill personal-fill" id="personalBudgetProgressBar"></div>
       </div>
-      <div class="diff-footer">
+      <div class="budget-footer">
         <span>Personal share of budget</span>
-        <strong id="personalBudgetPercent">0%</strong>
+        <strong id="personalBudgetPercentText" style="color:var(--text-main);">0%</strong>
+      </div>
+      <div class="budget-edit-row" id="personalBudgetEditRow">
+        <div class="amount-input-wrap" style="flex:1;">
+          <span class="currency-prefix">₹</span>
+          <input type="number" id="personalBudgetInput" min="1" step="100" placeholder="20000" />
+        </div>
+        <button type="button" class="btn btn-primary" style="width:auto;" id="savePersonalBudgetBtn">Save</button>
       </div>
     </section>
 
     <!-- ======================================================================
-         2. EDITABLE BUDGET TRACKER
+         2. EDITABLE TRIP BUDGET TRACKER
          ====================================================================== -->
     <section class="card" aria-label="Trip budget tracker">
       <div class="card-header">
@@ -1099,13 +1068,13 @@
   </div>
 
   <!-- ========================================================================
-       CONFIRM CLEAR ALL MODAL (Replaces native confirm())
+       CONFIRM CLEAR ALL MODAL
        ======================================================================== -->
   <div class="modal-backdrop" id="confirmClearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
     <div class="modal-card">
       <h2 class="card-title" id="clearModalTitle" style="color:var(--danger); margin-bottom:8px;">⚠️ Clear All Data?</h2>
       <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
-        This will permanently delete all logged expenses and reset your budget to ₹45,000. Consider downloading a JSON backup first.
+        This will permanently delete all logged expenses and reset your budgets to ₹45,000. Consider downloading a JSON backup first.
       </p>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" id="cancelClearBtn">Cancel</button>
@@ -1124,10 +1093,11 @@
 
   <script>
     /* ========================================================================
-       STATE & CONSTANTS (Exact keys preserved for existing saved data)
+       STATE & CONSTANTS
        ======================================================================== */
     const STORAGE_KEY_EXPENSES = 'goa_trip_expenses_v1';
     const STORAGE_KEY_BUDGET = 'goa_trip_budget_v1';
+    const STORAGE_KEY_PERSONAL_BUDGET = 'goa_trip_personal_budget_v1';
     const DEFAULT_BUDGET = 45000;
 
     const CATEGORIES = [
@@ -1140,6 +1110,7 @@
 
     let expenses = [];
     let tripBudget = DEFAULT_BUDGET;
+    let personalBudget = DEFAULT_BUDGET;
     let currentTodayISO = '';
     let userManuallyEditedDate = false;
     let lastDeletedEntry = null;
@@ -1153,10 +1124,6 @@
     /* ========================================================================
        DATE & FORMATTING HELPERS
        ======================================================================== */
-
-    /**
-     * Returns today's local date in YYYY-MM-DD format (avoids UTC shift bugs).
-     */
     function getLocalTodayISO() {
       const now = new Date();
       const y = now.getFullYear();
@@ -1165,9 +1132,6 @@
       return `${y}-${m}-${d}`;
     }
 
-    /**
-     * Formats YYYY-MM-DD into a friendly readable string (e.g., "Fri, 25 Dec 2026").
-     */
     function formatDisplayDate(isoStr) {
       if (!isoStr) return '';
       const parts = isoStr.split('-').map(Number);
@@ -1180,9 +1144,6 @@
       });
     }
 
-    /**
-     * Formats a number into Indian Rupee currency string (e.g., ₹1,250 or ₹1,250.50).
-     */
     function formatINR(amount) {
       const num = Number(amount) || 0;
       const hasDecimals = Math.abs(num % 1) > 0.001;
@@ -1192,9 +1153,6 @@
       });
     }
 
-    /**
-     * Escapes HTML to prevent XSS when rendering user descriptions.
-     */
     function escapeHTML(str) {
       const div = document.createElement('div');
       div.textContent = str;
@@ -1209,12 +1167,23 @@
         const rawExp = localStorage.getItem(STORAGE_KEY_EXPENSES);
         if (rawExp) {
           const parsed = JSON.parse(rawExp);
-          if (Array.isArray(parsed)) expenses = parsed;
+          if (Array.isArray(parsed)) {
+            expenses = parsed.map(item => ({
+              ...item,
+              split: item.split === 'Personal' ? 'Personal' : 'Shared'
+            }));
+          }
         }
         const rawBudget = localStorage.getItem(STORAGE_KEY_BUDGET);
         if (rawBudget) {
           const parsedBudget = Number(rawBudget);
           if (parsedBudget > 0) tripBudget = parsedBudget;
+        }
+        const rawPersonalBudget = localStorage.getItem(STORAGE_KEY_PERSONAL_BUDGET);
+        if (rawPersonalBudget && Number(rawPersonalBudget) > 0) {
+          personalBudget = Number(rawPersonalBudget);
+        } else {
+          personalBudget = tripBudget;
         }
       } catch (err) {
         console.error('Error loading from localStorage:', err);
@@ -1226,6 +1195,7 @@
       try {
         localStorage.setItem(STORAGE_KEY_EXPENSES, JSON.stringify(expenses));
         localStorage.setItem(STORAGE_KEY_BUDGET, String(tripBudget));
+        localStorage.setItem(STORAGE_KEY_PERSONAL_BUDGET, String(personalBudget));
       } catch (err) {
         console.error('Error saving to localStorage:', err);
         showToast('Storage full! Export a backup.');
@@ -1272,7 +1242,7 @@
     }
 
     /* ========================================================================
-       RENDERING: DASHBOARD, BUDGET VS PERSONAL, BUDGET, BREAKDOWN, DAILY LOG
+       RENDERING: DASHBOARD, BUDGETS, BREAKDOWN, DAILY LOG
        ======================================================================== */
     function renderAll() {
       renderSummaryAndBudget();
@@ -1288,11 +1258,12 @@
 
       for (const item of expenses) {
         const amt = Number(item.amount) || 0;
+        const isPersonal = item.split === 'Personal';
         totalTrip += amt;
         if (item.date === currentTodayISO) {
           todaySpend += amt;
         }
-        if (item.split === 'Personal') {
+        if (isPersonal) {
           personalSpend += amt;
           myShare += amt;
         } else {
@@ -1300,31 +1271,36 @@
         }
       }
 
-      // Top 4 stat cards
       document.getElementById('statTotal').textContent = formatINR(totalTrip);
       document.getElementById('statToday').textContent = formatINR(todaySpend);
       document.getElementById('statMyShare').textContent = formatINR(myShare);
       document.getElementById('statPersonal').textContent = formatINR(personalSpend);
 
-      // Budget vs. Personal Spends section
-      const diffPersonal = tripBudget - personalSpend;
-      const personalPct = tripBudget > 0 ? Math.round((personalSpend / tripBudget) * 100) : 0;
+      // Personal Budget vs Personal Spends
+      const diffPersonal = personalBudget - personalSpend;
+      const personalPct = personalBudget > 0 ? Math.round((personalSpend / personalBudget) * 100) : 0;
+      const clampedPersonalPct = Math.min(personalPct, 100);
+
       const diffEl = document.getElementById('statBudgetVsPersonal');
-      const diffNoteEl = document.getElementById('budgetVsPersonalNote');
-      const personalBar = document.getElementById('personalProgressBar');
-
-      diffNoteEl.textContent = `Budget (${formatINR(tripBudget)}) − Personal (${formatINR(personalSpend)})`;
-      document.getElementById('personalBudgetPercent').textContent = `${personalPct}%`;
-      personalBar.style.width = `${Math.min(personalPct, 100)}%`;
-
+      const noteEl = document.getElementById('budgetVsPersonalNote');
       if (diffPersonal >= 0) {
         diffEl.textContent = `${formatINR(diffPersonal)} left`;
         diffEl.classList.remove('over');
-        personalBar.classList.remove('danger');
+        noteEl.textContent = `Budget (${formatINR(personalBudget)}) − Personal (${formatINR(personalSpend)})`;
       } else {
         diffEl.textContent = `Over by ${formatINR(Math.abs(diffPersonal))}`;
         diffEl.classList.add('over');
-        personalBar.classList.add('danger');
+        noteEl.textContent = `Personal (${formatINR(personalSpend)}) exceeds budget (${formatINR(personalBudget)})`;
+      }
+
+      document.getElementById('personalBudgetPercentText').textContent = `${personalPct}%`;
+      const pBar = document.getElementById('personalBudgetProgressBar');
+      pBar.style.width = `${clampedPersonalPct}%`;
+      pBar.classList.remove('warn', 'danger');
+      if (personalPct >= 95) {
+        pBar.classList.add('danger');
+      } else if (personalPct >= 75) {
+        pBar.classList.add('warn');
       }
 
       // Trip Budget progress
@@ -1384,7 +1360,6 @@
         return;
       }
 
-      // Sort categories by spend descending
       const sortedCats = Object.entries(catTotals)
         .filter(([, val]) => val > 0)
         .sort((a, b) => b[1] - a[1]);
@@ -1438,14 +1413,12 @@
         return;
       }
 
-      // Group by date
       const groups = {};
       for (const item of filtered) {
         if (!groups[item.date]) groups[item.date] = [];
         groups[item.date].push(item);
       }
 
-      // Sort dates descending (most recent first)
       const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
       container.innerHTML = sortedDates.map(dateStr => {
@@ -1454,7 +1427,7 @@
         const isToday = dateStr === currentTodayISO;
 
         const itemsHTML = dayItems.map(item => {
-          const isShared = item.split === 'Shared';
+          const isShared = item.split !== 'Personal';
           const shareNote = isShared ? `My share: ${formatINR(item.amount / 2)}` : '100% mine';
           return `
             <article class="expense-item">
@@ -1526,7 +1499,6 @@
       saveData();
       renderAll();
 
-      // Reset inputs & restore today's local date automatically
       document.getElementById('expAmount').value = '';
       document.getElementById('expDesc').value = '';
       userManuallyEditedDate = false;
@@ -1545,7 +1517,7 @@
       document.getElementById('editDesc').value = entry.description;
       document.getElementById('editCategory').value = entry.category;
       document.getElementById('editPayment').value = entry.payment;
-      document.getElementById('editSplit').value = entry.split;
+      document.getElementById('editSplit').value = entry.split === 'Personal' ? 'Personal' : 'Shared';
 
       document.getElementById('editModal').classList.add('open');
     };
@@ -1618,7 +1590,7 @@
       const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date));
 
       const rows = sorted.map(e => {
-        const myShare = e.split === 'Shared' ? (e.amount / 2).toFixed(2) : e.amount.toFixed(2);
+        const myShare = e.split === 'Personal' ? e.amount.toFixed(2) : (e.amount / 2).toFixed(2);
         const safeDesc = `"${String(e.description).replace(/"/g, '""')}"`;
         return [e.date, safeDesc, e.category, e.amount, e.payment, e.split, myShare].join(',');
       });
@@ -1632,6 +1604,7 @@
       const payload = {
         exportedAt: new Date().toISOString(),
         tripBudget,
+        personalBudget,
         expenses
       };
       triggerDownload(JSON.stringify(payload, null, 2), `goa_expenses_backup_${getLocalTodayISO()}.json`, 'application/json');
@@ -1661,9 +1634,15 @@
           if (!data || !Array.isArray(data.expenses)) {
             throw new Error('Invalid backup format');
           }
-          expenses = data.expenses;
+          expenses = data.expenses.map(item => ({
+            ...item,
+            split: item.split === 'Personal' ? 'Personal' : 'Shared'
+          }));
           if (typeof data.tripBudget === 'number' && data.tripBudget > 0) {
             tripBudget = data.tripBudget;
+          }
+          if (typeof data.personalBudget === 'number' && data.personalBudget > 0) {
+            personalBudget = data.personalBudget;
           }
           saveData();
           renderAll();
@@ -1718,7 +1697,30 @@
         if (e.target.id === 'editModal') closeEditModal();
       });
 
-      // Budget inline editor
+      // Personal Budget inline editor
+      const personalBudgetRow = document.getElementById('personalBudgetEditRow');
+      const personalBudgetInput = document.getElementById('personalBudgetInput');
+      document.getElementById('togglePersonalBudgetEditBtn').addEventListener('click', () => {
+        personalBudgetRow.classList.toggle('active');
+        if (personalBudgetRow.classList.contains('active')) {
+          personalBudgetInput.value = personalBudget;
+          personalBudgetInput.focus();
+        }
+      });
+      document.getElementById('savePersonalBudgetBtn').addEventListener('click', () => {
+        const val = parseFloat(personalBudgetInput.value);
+        if (val && val > 0) {
+          personalBudget = Math.round(val);
+          saveData();
+          renderSummaryAndBudget();
+          personalBudgetRow.classList.remove('active');
+          showToast(`Personal budget set to ${formatINR(personalBudget)}`);
+        } else {
+          showToast('Enter a valid personal budget amount.');
+        }
+      });
+
+      // Trip Budget inline editor
       const budgetRow = document.getElementById('budgetEditRow');
       const budgetInput = document.getElementById('budgetInput');
       document.getElementById('toggleBudgetEditBtn').addEventListener('click', () => {
@@ -1735,7 +1737,7 @@
           saveData();
           renderSummaryAndBudget();
           budgetRow.classList.remove('active');
-          showToast(`Budget set to ${formatINR(tripBudget)}`);
+          showToast(`Trip budget set to ${formatINR(tripBudget)}`);
         } else {
           showToast('Enter a valid budget amount.');
         }
@@ -1776,6 +1778,7 @@
       document.getElementById('confirmClearBtn').addEventListener('click', () => {
         expenses = [];
         tripBudget = DEFAULT_BUDGET;
+        personalBudget = DEFAULT_BUDGET;
         saveData();
         renderAll();
         clearModal.classList.remove('open');
