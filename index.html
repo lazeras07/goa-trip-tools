@@ -20,7 +20,7 @@
       --teal-main: #0d9488;
       --teal-light: #ccfbf1;
       --teal-bg: #f0fdfa;
-      --purple-dark: #6b21a8;
+      --purple-main: #7e22ce;
       --purple-bg: #faf5ff;
       --purple-border: #e9d5ff;
       --coral-main: #f97316;
@@ -201,34 +201,64 @@
     }
 
     .stat-box.personal-box .stat-value {
-      color: var(--purple-dark);
+      color: var(--purple-main);
     }
 
     /* ==========================================================================
-       BUDGET VS PERSONAL DIFF CARD
+       BUDGET VS PERSONAL SPENDS CARD
        ========================================================================== */
-    .diff-row {
+    .diff-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
     }
 
-    .diff-sub {
-      font-size: 0.8rem;
+    .diff-subtitle {
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-bottom: 10px;
     }
 
     .diff-value {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--teal-dark);
     }
 
     .diff-value.over {
       color: var(--danger);
+    }
+
+    .mini-progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--purple-main);
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .mini-progress-fill.danger {
+      background: var(--danger);
+    }
+
+    .diff-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
 
     /* ==========================================================================
@@ -373,6 +403,7 @@
       font-size: 1.05rem;
     }
 
+    /* Pill Selector Buttons */
     .pill-group {
       display: flex;
       flex-wrap: wrap;
@@ -429,25 +460,32 @@
       transition: transform 0.1s ease, opacity 0.2s ease, background 0.2s ease;
     }
 
-    .btn:active { transform: scale(0.98); }
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
       background: var(--teal-main);
       color: #ffffff;
       width: 100%;
       box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
     }
+
     .btn-primary:hover { background: var(--teal-dark); }
+
     .btn-secondary {
       background: var(--surface-soft);
       color: var(--text-main);
       border: 1px solid var(--border);
     }
+
     .btn-sm {
       min-height: 34px;
       padding: 6px 10px;
       font-size: 0.78rem;
       border-radius: 8px;
     }
+
     .btn-danger-outline {
       background: var(--danger-bg);
       color: var(--danger);
@@ -455,7 +493,7 @@
     }
 
     /* ==========================================================================
-       BREAKDOWN, LOG, MODALS, TOAST
+       BREAKDOWN SECTION (PAYMENT & CATEGORY)
        ========================================================================== */
     .payment-chips {
       display: grid;
@@ -463,77 +501,314 @@
       gap: 8px;
       margin-bottom: 14px;
     }
+
     .payment-chip {
       background: var(--surface-soft);
       border-radius: var(--radius-sm);
       padding: 10px 8px;
       text-align: center;
     }
+
     .payment-chip-label {
       font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
     }
+
     .payment-chip-val {
       font-size: 0.96rem;
       font-weight: 800;
       color: var(--text-main);
       margin-top: 2px;
     }
-    .cat-list { display: flex; flex-direction: column; gap: 10px; }
-    .cat-row { display: flex; flex-direction: column; gap: 4px; }
-    .cat-row-top { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 600; }
-    .cat-bar-track { width: 100%; height: 7px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
-    .cat-bar-fill { height: 100%; border-radius: 999px; background: var(--teal-main); }
 
-    .filters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .filters-grid .full-span { grid-column: 1 / -1; }
-    .date-group { margin-top: 14px; }
-    .date-group:first-child { margin-top: 0; }
-    .date-group-header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 12px; background: var(--teal-bg); border: 1px solid #ccfbf1;
-      border-radius: var(--radius-sm); margin-bottom: 8px;
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .date-group-title { font-size: 0.86rem; font-weight: 800; color: var(--teal-dark); display: flex; align-items: center; gap: 6px; }
-    .today-tag { background: var(--coral-main); color: #fff; font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; }
-    .date-group-subtotal { font-size: 0.9rem; font-weight: 800; color: var(--text-main); }
-    .expense-list { display: flex; flex-direction: column; gap: 8px; }
-    .expense-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .expense-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .expense-desc { font-size: 0.96rem; font-weight: 700; color: var(--text-main); word-break: break-word; }
-    .expense-amount-col { text-align: right; flex-shrink: 0; }
-    .expense-amount { font-size: 1.02rem; font-weight: 800; color: var(--text-main); }
-    .expense-share-note { font-size: 0.72rem; color: var(--teal-dark); font-weight: 600; }
-    .expense-meta-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
-    .badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--text-muted); }
+
+    .cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .cat-bar-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal-main);
+    }
+
+    /* ==========================================================================
+       FILTERS & DAILY GROUPED LOG
+       ========================================================================== */
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .filters-grid .full-span {
+      grid-column: 1 / -1;
+    }
+
+    .date-group {
+      margin-top: 14px;
+    }
+
+    .date-group:first-child {
+      margin-top: 0;
+    }
+
+    .date-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--teal-bg);
+      border: 1px solid #ccfbf1;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .date-group-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .today-tag {
+      background: var(--coral-main);
+      color: #ffffff;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .date-group-subtotal {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expense-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expense-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .expense-desc {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .expense-amount-col {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .expense-amount {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .expense-share-note {
+      font-size: 0.72rem;
+      color: var(--teal-dark);
+      font-weight: 600;
+    }
+
+    .expense-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
     .badge.cat { background: var(--teal-bg); color: var(--teal-dark); }
     .badge.pay { background: #eff6ff; color: #1d4ed8; }
     .badge.split { background: var(--coral-light); color: #c2410c; }
     .badge.personal { background: #f3e8ff; color: #7e22ce; }
-    .item-actions { display: flex; gap: 6px; }
-    .empty-state { text-align: center; padding: 28px 16px; color: var(--text-muted); font-size: 0.9rem; }
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(19, 42, 38, 0.55); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { background: var(--surface); width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: var(--radius-lg); padding: 18px; box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22); }
-    .modal-actions { display: flex; gap: 10px; margin-top: 16px; }
-    .modal-actions .btn { flex: 1; }
+    .item-actions {
+      display: flex;
+      gap: 6px;
+    }
 
-    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: #132a26; color: #fff; padding: 12px 16px; border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); display: flex; align-items: center; gap: 12px; font-size: 0.88rem; font-weight: 600; z-index: 1100; opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease; max-width: calc(100vw - 28px); }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    .toast-undo { background: var(--coral-main); color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; cursor: pointer; }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
 
+    /* ==========================================================================
+       DATA TOOLS (EXPORT / BACKUP / CLEAR)
+       ========================================================================== */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 42, 38, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #132a26;
+      color: #ffffff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      z-index: 1100;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      max-width: calc(100vw - 28px);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-undo {
+      background: var(--coral-main);
+      color: #ffffff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* Mobile stacked horizontal stat cards (matches original layout) */
     @media (max-width: 420px) {
-      .form-row-2 { grid-template-columns: 1fr; }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .stat-box {
+        flex-direction: row;
+        align-items: center;
+      }
+      .stat-value {
+        margin-top: 0;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
 
+  <!-- ========================================================================
+       HEADER WITH AUTO-UPDATED LOCAL DATE
+       ======================================================================== -->
   <header class="app-header">
     <div class="header-inner">
       <div class="header-title">
@@ -549,7 +824,9 @@
 
   <main class="container">
 
-    <!-- 1. SUMMARY DASHBOARD CARDS -->
+    <!-- ======================================================================
+         1. SUMMARY DASHBOARD CARDS
+         ====================================================================== -->
     <section class="stats-grid" aria-label="Trip spending summary">
       <div class="stat-box">
         <span class="stat-label">Total Trip</span>
@@ -569,18 +846,27 @@
       </div>
     </section>
 
-    <!-- 1B. BUDGET VS PERSONAL DIFFERENCE -->
+    <!-- ======================================================================
+         1B. BUDGET VS PERSONAL SPENDS
+         ====================================================================== -->
     <section class="card" aria-label="Budget versus personal spends">
-      <div class="diff-row">
-        <div>
-          <h2 class="card-title">⚖️ Budget − Personal Spends</h2>
-          <div class="diff-sub" id="budgetVsPersonalNote">Total Budget minus 100% Personal entries</div>
-        </div>
-        <div class="diff-value" id="statBudgetVsPersonal">₹45,000</div>
+      <div class="diff-header">
+        <h2 class="card-title">⚖️ Budget − Personal Spends</h2>
+        <span class="diff-value" id="statBudgetVsPersonal">₹45,000 left</span>
+      </div>
+      <div class="diff-subtitle" id="budgetVsPersonalNote">Budget (₹45,000) − Personal (₹0)</div>
+      <div class="mini-progress-track">
+        <div class="mini-progress-fill" id="personalProgressBar"></div>
+      </div>
+      <div class="diff-footer">
+        <span>Personal share of budget</span>
+        <strong id="personalBudgetPercent">0%</strong>
       </div>
     </section>
 
-    <!-- 2. EDITABLE BUDGET TRACKER -->
+    <!-- ======================================================================
+         2. EDITABLE BUDGET TRACKER
+         ====================================================================== -->
     <section class="card" aria-label="Trip budget tracker">
       <div class="card-header">
         <h2 class="card-title">💰 Trip Budget</h2>
@@ -608,7 +894,9 @@
       </div>
     </section>
 
-    <!-- 3. ADD EXPENSE FORM -->
+    <!-- ======================================================================
+         3. ADD EXPENSE FORM
+         ====================================================================== -->
     <section class="card" aria-label="Add new expense">
       <div class="card-header">
         <h2 class="card-title">➕ Add Expense</h2>
@@ -630,4 +918,882 @@
 
         <div class="field-group">
           <label class="field-label" for="expDesc">Description / Item *</label>
-        
+          <input type="text" id="expDesc" placeholder="e.g., Lunch Thali, Scooter Rent, Dorm Bed" required maxlength="100" />
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Category</span>
+          <div class="pill-group" id="addCategoryPills">
+            <button type="button" class="pill-btn active" data-value="Food & Water">🍽️ Food & Water</button>
+            <button type="button" class="pill-btn" data-value="Trains & Buses">🚆 Trains & Buses</button>
+            <button type="button" class="pill-btn" data-value="Dorm / Stay">🛏️ Dorm / Stay</button>
+            <button type="button" class="pill-btn" data-value="Scooter & Local">🛵 Scooter & Local</button>
+            <button type="button" class="pill-btn" data-value="Entry & Misc">🎟️ Entry & Misc</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <span class="field-label">Payment Mode</span>
+            <div class="pill-group" id="addPaymentPills">
+              <button type="button" class="pill-btn active" data-value="UPI">UPI</button>
+              <button type="button" class="pill-btn" data-value="Cash">Cash</button>
+              <button type="button" class="pill-btn" data-value="Card">Card</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <span class="field-label">Expense Type</span>
+            <div class="pill-group" id="addSplitPills">
+              <button type="button" class="pill-btn coral active" data-value="Shared">Split ÷ 2</button>
+              <button type="button" class="pill-btn coral" data-value="Personal">Personal</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Expense</button>
+      </form>
+    </section>
+
+    <!-- ======================================================================
+         4. PAYMENT & CATEGORY BREAKDOWN
+         ====================================================================== -->
+    <section class="card" aria-label="Spending breakdown">
+      <div class="card-header">
+        <h2 class="card-title">📊 Spending Breakdown</h2>
+      </div>
+      <div class="payment-chips">
+        <div class="payment-chip">
+          <div class="payment-chip-label">UPI</div>
+          <div class="payment-chip-val" id="payTotalUPI">₹0</div>
+        </div>
+        <div class="payment-chip">
+          <div class="payment-chip-label">Cash</div>
+          <div class="payment-chip-val" id="payTotalCash">₹0</div>
+        </div>
+        <div class="payment-chip">
+          <div class="payment-chip-label">Card</div>
+          <div class="payment-chip-val" id="payTotalCard">₹0</div>
+        </div>
+      </div>
+      <div class="cat-list" id="categoryBreakdownList">
+        <div class="empty-state" style="padding:12px;">Add expenses to see category totals.</div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. FILTERS & DAILY GROUPED LOG
+         ====================================================================== -->
+    <section class="card" aria-label="Daily expense log">
+      <div class="card-header">
+        <h2 class="card-title">📅 Daily Log</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="clearFiltersBtn" style="display:none;">Reset Filters</button>
+      </div>
+
+      <div class="filters-grid">
+        <input type="text" id="filterSearch" class="full-span" placeholder="🔍 Search description (e.g., Thali, Bus, Palolem)..." />
+        <select id="filterCategory" aria-label="Filter by category">
+          <option value="ALL">All Categories</option>
+          <option value="Food & Water">Food & Water</option>
+          <option value="Trains & Buses">Trains & Buses</option>
+          <option value="Dorm / Stay">Dorm / Stay</option>
+          <option value="Scooter & Local">Scooter & Local</option>
+          <option value="Entry & Misc">Entry & Misc</option>
+        </select>
+        <select id="filterPayment" aria-label="Filter by payment mode">
+          <option value="ALL">All Payments</option>
+          <option value="UPI">UPI</option>
+          <option value="Cash">Cash</option>
+          <option value="Card">Card</option>
+        </select>
+        <input type="date" id="filterDate" class="full-span" aria-label="Filter by specific date" />
+      </div>
+
+      <div id="dailyLogContainer" style="margin-top:16px;">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. EXPORT, BACKUP & DATA MANAGEMENT
+         ====================================================================== -->
+    <section class="card" aria-label="Export and backup tools">
+      <div class="card-header">
+        <h2 class="card-title">💾 Offline Data & Backup</h2>
+      </div>
+      <div class="tools-grid">
+        <button type="button" class="btn btn-secondary" id="exportCsvBtn">📄 Export CSV</button>
+        <button type="button" class="btn btn-secondary" id="exportJsonBtn">⬇️ Backup JSON</button>
+        <button type="button" class="btn btn-secondary" id="importJsonBtn">⬆️ Restore JSON</button>
+        <button type="button" class="btn btn-danger-outline" id="clearAllBtn">🗑️ Clear All</button>
+      </div>
+      <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;" />
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       EDIT EXPENSE MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="editModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-card">
+      <div class="card-header">
+        <h2 class="card-title" id="editModalTitle">✏️ Edit Expense</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeEditModalBtn">✕</button>
+      </div>
+      <form id="editExpenseForm" class="form-grid">
+        <input type="hidden" id="editExpId" />
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="editAmount">Amount (₹) *</label>
+            <div class="amount-input-wrap">
+              <span class="currency-prefix">₹</span>
+              <input type="number" id="editAmount" inputmode="decimal" min="0.01" step="any" required />
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="editDate">Date *</label>
+            <input type="date" id="editDate" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editDesc">Description / Item *</label>
+          <input type="text" id="editDesc" required maxlength="100" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="editCategory">Category</label>
+          <select id="editCategory">
+            <option value="Food & Water">🍽️ Food & Water</option>
+            <option value="Trains & Buses">🚆 Trains & Buses</option>
+            <option value="Dorm / Stay">🛏️ Dorm / Stay</option>
+            <option value="Scooter & Local">🛵 Scooter & Local</option>
+            <option value="Entry & Misc">🎟️ Entry & Misc</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="field-group">
+            <label class="field-label" for="editPayment">Payment Mode</label>
+            <select id="editPayment">
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="editSplit">Expense Type</label>
+            <select id="editSplit">
+              <option value="Shared">Shared (Split ÷ 2)</option>
+              <option value="Personal">Personal (100% mine)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CONFIRM CLEAR ALL MODAL (Replaces native confirm())
+       ======================================================================== -->
+  <div class="modal-backdrop" id="confirmClearModal" role="dialog" aria-modal="true" aria-labelledby="clearModalTitle">
+    <div class="modal-card">
+      <h2 class="card-title" id="clearModalTitle" style="color:var(--danger); margin-bottom:8px;">⚠️ Clear All Data?</h2>
+      <p style="margin:0; font-size:0.9rem; color:var(--text-muted);">
+        This will permanently delete all logged expenses and reset your budget to ₹45,000. Consider downloading a JSON backup first.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelClearBtn">Cancel</button>
+        <button type="button" class="btn btn-danger-outline" id="confirmClearBtn">Yes, Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION (With Undo Support)
+       ======================================================================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage">Saved</span>
+    <button type="button" class="toast-undo" id="toastUndoBtn" style="display:none;">Undo</button>
+  </div>
+
+  <script>
+    /* ========================================================================
+       STATE & CONSTANTS (Exact keys preserved for existing saved data)
+       ======================================================================== */
+    const STORAGE_KEY_EXPENSES = 'goa_trip_expenses_v1';
+    const STORAGE_KEY_BUDGET = 'goa_trip_budget_v1';
+    const DEFAULT_BUDGET = 45000;
+
+    const CATEGORIES = [
+      'Food & Water',
+      'Trains & Buses',
+      'Dorm / Stay',
+      'Scooter & Local',
+      'Entry & Misc'
+    ];
+
+    let expenses = [];
+    let tripBudget = DEFAULT_BUDGET;
+    let currentTodayISO = '';
+    let userManuallyEditedDate = false;
+    let lastDeletedEntry = null;
+    let toastTimer = null;
+
+    // Selected pill values for the Add Expense form
+    let selectedCategory = 'Food & Water';
+    let selectedPayment = 'UPI';
+    let selectedSplit = 'Shared';
+
+    /* ========================================================================
+       DATE & FORMATTING HELPERS
+       ======================================================================== */
+
+    /**
+     * Returns today's local date in YYYY-MM-DD format (avoids UTC shift bugs).
+     */
+    function getLocalTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    /**
+     * Formats YYYY-MM-DD into a friendly readable string (e.g., "Fri, 25 Dec 2026").
+     */
+    function formatDisplayDate(isoStr) {
+      if (!isoStr) return '';
+      const parts = isoStr.split('-').map(Number);
+      const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+      return dateObj.toLocaleDateString('en-IN', {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+    }
+
+    /**
+     * Formats a number into Indian Rupee currency string (e.g., ₹1,250 or ₹1,250.50).
+     */
+    function formatINR(amount) {
+      const num = Number(amount) || 0;
+      const hasDecimals = Math.abs(num % 1) > 0.001;
+      return '₹' + num.toLocaleString('en-IN', {
+        minimumFractionDigits: hasDecimals ? 2 : 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    /**
+     * Escapes HTML to prevent XSS when rendering user descriptions.
+     */
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    /* ========================================================================
+       LOCAL STORAGE PERSISTENCE
+       ======================================================================== */
+    function loadData() {
+      try {
+        const rawExp = localStorage.getItem(STORAGE_KEY_EXPENSES);
+        if (rawExp) {
+          const parsed = JSON.parse(rawExp);
+          if (Array.isArray(parsed)) expenses = parsed;
+        }
+        const rawBudget = localStorage.getItem(STORAGE_KEY_BUDGET);
+        if (rawBudget) {
+          const parsedBudget = Number(rawBudget);
+          if (parsedBudget > 0) tripBudget = parsedBudget;
+        }
+      } catch (err) {
+        console.error('Error loading from localStorage:', err);
+        showToast('Could not read saved data.');
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY_EXPENSES, JSON.stringify(expenses));
+        localStorage.setItem(STORAGE_KEY_BUDGET, String(tripBudget));
+      } catch (err) {
+        console.error('Error saving to localStorage:', err);
+        showToast('Storage full! Export a backup.');
+      }
+    }
+
+    /* ========================================================================
+       AUTOMATIC DATE ROLLOVER HANDLING
+       ======================================================================== */
+    function syncTodayDate(forceUpdateInput = false) {
+      const today = getLocalTodayISO();
+      const dateChanged = today !== currentTodayISO;
+      currentTodayISO = today;
+
+      document.getElementById('headerTodayDate').textContent = formatDisplayDate(today);
+
+      const expDateInput = document.getElementById('expDate');
+      if (forceUpdateInput || (!userManuallyEditedDate && dateChanged) || !expDateInput.value) {
+        expDateInput.value = today;
+      }
+
+      if (dateChanged) {
+        renderAll();
+      }
+    }
+
+    /* ========================================================================
+       TOAST NOTIFICATION
+       ======================================================================== */
+    function showToast(message, allowUndo = false) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      const undoBtn = document.getElementById('toastUndoBtn');
+
+      toastMsg.textContent = message;
+      undoBtn.style.display = allowUndo ? 'inline-block' : 'none';
+      toast.classList.add('show');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+        lastDeletedEntry = null;
+      }, allowUndo ? 5000 : 2600);
+    }
+
+    /* ========================================================================
+       RENDERING: DASHBOARD, BUDGET VS PERSONAL, BUDGET, BREAKDOWN, DAILY LOG
+       ======================================================================== */
+    function renderAll() {
+      renderSummaryAndBudget();
+      renderBreakdown();
+      renderDailyLog();
+    }
+
+    function renderSummaryAndBudget() {
+      let totalTrip = 0;
+      let todaySpend = 0;
+      let myShare = 0;
+      let personalSpend = 0;
+
+      for (const item of expenses) {
+        const amt = Number(item.amount) || 0;
+        totalTrip += amt;
+        if (item.date === currentTodayISO) {
+          todaySpend += amt;
+        }
+        if (item.split === 'Personal') {
+          personalSpend += amt;
+          myShare += amt;
+        } else {
+          myShare += amt / 2;
+        }
+      }
+
+      // Top 4 stat cards
+      document.getElementById('statTotal').textContent = formatINR(totalTrip);
+      document.getElementById('statToday').textContent = formatINR(todaySpend);
+      document.getElementById('statMyShare').textContent = formatINR(myShare);
+      document.getElementById('statPersonal').textContent = formatINR(personalSpend);
+
+      // Budget vs. Personal Spends section
+      const diffPersonal = tripBudget - personalSpend;
+      const personalPct = tripBudget > 0 ? Math.round((personalSpend / tripBudget) * 100) : 0;
+      const diffEl = document.getElementById('statBudgetVsPersonal');
+      const diffNoteEl = document.getElementById('budgetVsPersonalNote');
+      const personalBar = document.getElementById('personalProgressBar');
+
+      diffNoteEl.textContent = `Budget (${formatINR(tripBudget)}) − Personal (${formatINR(personalSpend)})`;
+      document.getElementById('personalBudgetPercent').textContent = `${personalPct}%`;
+      personalBar.style.width = `${Math.min(personalPct, 100)}%`;
+
+      if (diffPersonal >= 0) {
+        diffEl.textContent = `${formatINR(diffPersonal)} left`;
+        diffEl.classList.remove('over');
+        personalBar.classList.remove('danger');
+      } else {
+        diffEl.textContent = `Over by ${formatINR(Math.abs(diffPersonal))}`;
+        diffEl.classList.add('over');
+        personalBar.classList.add('danger');
+      }
+
+      // Trip Budget progress
+      const pct = tripBudget > 0 ? Math.round((totalTrip / tripBudget) * 100) : 0;
+      const clampedPct = Math.min(pct, 100);
+      const remaining = tripBudget - totalTrip;
+
+      document.getElementById('budgetSpentText').textContent = formatINR(totalTrip);
+      document.getElementById('budgetLimitText').textContent = formatINR(tripBudget);
+      document.getElementById('budgetPercentText').textContent = `${pct}%`;
+
+      const bar = document.getElementById('budgetProgressBar');
+      bar.style.width = `${clampedPct}%`;
+      bar.classList.remove('warn', 'danger');
+      if (pct >= 95) {
+        bar.classList.add('danger');
+      } else if (pct >= 75) {
+        bar.classList.add('warn');
+      }
+
+      const remEl = document.getElementById('budgetRemainingText');
+      if (remaining >= 0) {
+        remEl.textContent = `${formatINR(remaining)} left`;
+        remEl.classList.remove('over');
+      } else {
+        remEl.textContent = `Over by ${formatINR(Math.abs(remaining))}`;
+        remEl.classList.add('over');
+      }
+    }
+
+    function renderBreakdown() {
+      const payTotals = { UPI: 0, Cash: 0, Card: 0 };
+      const catTotals = {};
+      CATEGORIES.forEach(c => { catTotals[c] = 0; });
+
+      let grandTotal = 0;
+      for (const item of expenses) {
+        const amt = Number(item.amount) || 0;
+        grandTotal += amt;
+        if (payTotals[item.payment] !== undefined) {
+          payTotals[item.payment] += amt;
+        }
+        if (catTotals[item.category] !== undefined) {
+          catTotals[item.category] += amt;
+        } else {
+          catTotals[item.category] = amt;
+        }
+      }
+
+      document.getElementById('payTotalUPI').textContent = formatINR(payTotals.UPI);
+      document.getElementById('payTotalCash').textContent = formatINR(payTotals.Cash);
+      document.getElementById('payTotalCard').textContent = formatINR(payTotals.Card);
+
+      const container = document.getElementById('categoryBreakdownList');
+      if (grandTotal <= 0) {
+        container.innerHTML = '<div class="empty-state" style="padding:12px;">Add expenses to see category totals.</div>';
+        return;
+      }
+
+      // Sort categories by spend descending
+      const sortedCats = Object.entries(catTotals)
+        .filter(([, val]) => val > 0)
+        .sort((a, b) => b[1] - a[1]);
+
+      container.innerHTML = sortedCats.map(([cat, val]) => {
+        const pct = Math.round((val / grandTotal) * 100);
+        return `
+          <div class="cat-row">
+            <div class="cat-row-top">
+              <span>${escapeHTML(cat)}</span>
+              <span>${formatINR(val)} <span style="color:var(--text-muted);font-weight:500;">(${pct}%)</span></span>
+            </div>
+            <div class="cat-bar-track">
+              <div class="cat-bar-fill" style="width:${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getFilteredExpenses() {
+      const search = document.getElementById('filterSearch').value.trim().toLowerCase();
+      const cat = document.getElementById('filterCategory').value;
+      const pay = document.getElementById('filterPayment').value;
+      const date = document.getElementById('filterDate').value;
+
+      const hasFilter = Boolean(search || cat !== 'ALL' || pay !== 'ALL' || date);
+      document.getElementById('clearFiltersBtn').style.display = hasFilter ? 'inline-flex' : 'none';
+
+      return expenses.filter(item => {
+        if (search && !item.description.toLowerCase().includes(search)) return false;
+        if (cat !== 'ALL' && item.category !== cat) return false;
+        if (pay !== 'ALL' && item.payment !== pay) return false;
+        if (date && item.date !== date) return false;
+        return true;
+      });
+    }
+
+    function renderDailyLog() {
+      const container = document.getElementById('dailyLogContainer');
+      const filtered = getFilteredExpenses();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${expenses.length === 0
+              ? 'No expenses logged yet. Add your first Goa trip expense above!'
+              : 'No expenses match your current filters.'}
+          </div>
+        `;
+        return;
+      }
+
+      // Group by date
+      const groups = {};
+      for (const item of filtered) {
+        if (!groups[item.date]) groups[item.date] = [];
+        groups[item.date].push(item);
+      }
+
+      // Sort dates descending (most recent first)
+      const sortedDates = Object.keys(groups).sort((a, b) => b.localeCompare(a));
+
+      container.innerHTML = sortedDates.map(dateStr => {
+        const dayItems = groups[dateStr].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        const daySubtotal = dayItems.reduce((sum, i) => sum + (Number(i.amount) || 0), 0);
+        const isToday = dateStr === currentTodayISO;
+
+        const itemsHTML = dayItems.map(item => {
+          const isShared = item.split === 'Shared';
+          const shareNote = isShared ? `My share: ${formatINR(item.amount / 2)}` : '100% mine';
+          return `
+            <article class="expense-item">
+              <div class="expense-top">
+                <div class="expense-desc">${escapeHTML(item.description)}</div>
+                <div class="expense-amount-col">
+                  <div class="expense-amount">${formatINR(item.amount)}</div>
+                  <div class="expense-share-note">${shareNote}</div>
+                </div>
+              </div>
+              <div class="expense-meta-row">
+                <div class="badges">
+                  <span class="badge cat">${escapeHTML(item.category)}</span>
+                  <span class="badge pay">${escapeHTML(item.payment)}</span>
+                  <span class="badge ${isShared ? 'split' : 'personal'}">${isShared ? 'Split ÷ 2' : 'Personal'}</span>
+                </div>
+                <div class="item-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="openEditModal('${item.id}')">Edit</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteExpense('${item.id}')">Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="date-group">
+            <div class="date-group-header">
+              <div class="date-group-title">
+                <span>${formatDisplayDate(dateStr)}</span>
+                ${isToday ? '<span class="today-tag">Today</span>' : ''}
+              </div>
+              <div class="date-group-subtotal">${formatINR(daySubtotal)}</div>
+            </div>
+            <div class="expense-list">
+              ${itemsHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ========================================================================
+       CRUD OPERATIONS: ADD, EDIT, DELETE, UNDO
+       ======================================================================== */
+    function handleAddExpense(e) {
+      e.preventDefault();
+      const amountVal = parseFloat(document.getElementById('expAmount').value);
+      const descVal = document.getElementById('expDesc').value.trim();
+      const dateVal = document.getElementById('expDate').value || getLocalTodayISO();
+
+      if (!amountVal || amountVal <= 0 || !descVal) {
+        showToast('Please enter a valid amount and description.');
+        return;
+      }
+
+      const newEntry = {
+        id: 'exp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        amount: Math.round(amountVal * 100) / 100,
+        description: descVal,
+        category: selectedCategory,
+        date: dateVal,
+        payment: selectedPayment,
+        split: selectedSplit,
+        createdAt: Date.now()
+      };
+
+      expenses.push(newEntry);
+      saveData();
+      renderAll();
+
+      // Reset inputs & restore today's local date automatically
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expDesc').value = '';
+      userManuallyEditedDate = false;
+      syncTodayDate(true);
+
+      showToast(`Added ${formatINR(newEntry.amount)} — ${newEntry.description}`);
+    }
+
+    window.openEditModal = function(id) {
+      const entry = expenses.find(e => e.id === id);
+      if (!entry) return;
+
+      document.getElementById('editExpId').value = entry.id;
+      document.getElementById('editAmount').value = entry.amount;
+      document.getElementById('editDate').value = entry.date;
+      document.getElementById('editDesc').value = entry.description;
+      document.getElementById('editCategory').value = entry.category;
+      document.getElementById('editPayment').value = entry.payment;
+      document.getElementById('editSplit').value = entry.split;
+
+      document.getElementById('editModal').classList.add('open');
+    };
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.remove('open');
+    }
+
+    function handleUpdateExpense(e) {
+      e.preventDefault();
+      const id = document.getElementById('editExpId').value;
+      const idx = expenses.findIndex(item => item.id === id);
+      if (idx === -1) return;
+
+      const amountVal = parseFloat(document.getElementById('editAmount').value);
+      const descVal = document.getElementById('editDesc').value.trim();
+      const dateVal = document.getElementById('editDate').value;
+
+      if (!amountVal || amountVal <= 0 || !descVal || !dateVal) {
+        showToast('Please fill all required fields.');
+        return;
+      }
+
+      expenses[idx] = {
+        ...expenses[idx],
+        amount: Math.round(amountVal * 100) / 100,
+        description: descVal,
+        category: document.getElementById('editCategory').value,
+        date: dateVal,
+        payment: document.getElementById('editPayment').value,
+        split: document.getElementById('editSplit').value
+      };
+
+      saveData();
+      renderAll();
+      closeEditModal();
+      showToast('Expense updated!');
+    }
+
+    window.deleteExpense = function(id) {
+      const idx = expenses.findIndex(item => item.id === id);
+      if (idx === -1) return;
+
+      lastDeletedEntry = expenses[idx];
+      expenses.splice(idx, 1);
+      saveData();
+      renderAll();
+      showToast(`Deleted "${lastDeletedEntry.description}"`, true);
+    };
+
+    function undoLastDelete() {
+      if (!lastDeletedEntry) return;
+      expenses.push(lastDeletedEntry);
+      lastDeletedEntry = null;
+      saveData();
+      renderAll();
+      document.getElementById('toast').classList.remove('show');
+      showToast('Entry restored!');
+    }
+
+    /* ========================================================================
+       EXPORT CSV, JSON BACKUP / RESTORE, CLEAR ALL
+       ======================================================================== */
+    function exportCSV() {
+      if (expenses.length === 0) {
+        showToast('No expenses to export.');
+        return;
+      }
+      const headers = ['Date', 'Description', 'Category', 'Amount (INR)', 'Payment Mode', 'Type', 'My Share (INR)'];
+      const sorted = [...expenses].sort((a, b) => b.date.localeCompare(a.date));
+
+      const rows = sorted.map(e => {
+        const myShare = e.split === 'Shared' ? (e.amount / 2).toFixed(2) : e.amount.toFixed(2);
+        const safeDesc = `"${String(e.description).replace(/"/g, '""')}"`;
+        return [e.date, safeDesc, e.category, e.amount, e.payment, e.split, myShare].join(',');
+      });
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      triggerDownload(csvContent, `goa_expenses_${getLocalTodayISO()}.csv`, 'text/csv;charset=utf-8;');
+      showToast('CSV downloaded!');
+    }
+
+    function exportJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        tripBudget,
+        expenses
+      };
+      triggerDownload(JSON.stringify(payload, null, 2), `goa_expenses_backup_${getLocalTodayISO()}.json`, 'application/json');
+      showToast('JSON backup downloaded!');
+    }
+
+    function triggerDownload(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function handleImportJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (!data || !Array.isArray(data.expenses)) {
+            throw new Error('Invalid backup format');
+          }
+          expenses = data.expenses;
+          if (typeof data.tripBudget === 'number' && data.tripBudget > 0) {
+            tripBudget = data.tripBudget;
+          }
+          saveData();
+          renderAll();
+          showToast(`Restored ${expenses.length} expenses!`);
+        } catch (err) {
+          console.error(err);
+          showToast('Invalid JSON backup file.');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ========================================================================
+       PILL SELECTOR WIRING & INITIALIZATION
+       ======================================================================== */
+    function setupPillGroup(containerId, onSelect) {
+      const container = document.getElementById(containerId);
+      container.addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill-btn');
+        if (!btn) return;
+        container.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        onSelect(btn.dataset.value);
+      });
+    }
+
+    function initApp() {
+      loadData();
+      syncTodayDate(true);
+      renderAll();
+
+      // Track if user manually changes the date picker
+      document.getElementById('expDate').addEventListener('change', (e) => {
+        userManuallyEditedDate = (e.target.value !== currentTodayISO);
+      });
+
+      // Pill selectors
+      setupPillGroup('addCategoryPills', val => { selectedCategory = val; });
+      setupPillGroup('addPaymentPills', val => { selectedPayment = val; });
+      setupPillGroup('addSplitPills', val => { selectedSplit = val; });
+
+      // Forms
+      document.getElementById('expenseForm').addEventListener('submit', handleAddExpense);
+      document.getElementById('editExpenseForm').addEventListener('submit', handleUpdateExpense);
+
+      // Edit Modal controls
+      document.getElementById('closeEditModalBtn').addEventListener('click', closeEditModal);
+      document.getElementById('cancelEditBtn').addEventListener('click', closeEditModal);
+      document.getElementById('editModal').addEventListener('click', (e) => {
+        if (e.target.id === 'editModal') closeEditModal();
+      });
+
+      // Budget inline editor
+      const budgetRow = document.getElementById('budgetEditRow');
+      const budgetInput = document.getElementById('budgetInput');
+      document.getElementById('toggleBudgetEditBtn').addEventListener('click', () => {
+        budgetRow.classList.toggle('active');
+        if (budgetRow.classList.contains('active')) {
+          budgetInput.value = tripBudget;
+          budgetInput.focus();
+        }
+      });
+      document.getElementById('saveBudgetBtn').addEventListener('click', () => {
+        const val = parseFloat(budgetInput.value);
+        if (val && val > 0) {
+          tripBudget = Math.round(val);
+          saveData();
+          renderSummaryAndBudget();
+          budgetRow.classList.remove('active');
+          showToast(`Budget set to ${formatINR(tripBudget)}`);
+        } else {
+          showToast('Enter a valid budget amount.');
+        }
+      });
+
+      // Filters
+      ['filterSearch', 'filterCategory', 'filterPayment', 'filterDate'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderDailyLog);
+        document.getElementById(id).addEventListener('change', renderDailyLog);
+      });
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        document.getElementById('filterSearch').value = '';
+        document.getElementById('filterCategory').value = 'ALL';
+        document.getElementById('filterPayment').value = 'ALL';
+        document.getElementById('filterDate').value = '';
+        renderDailyLog();
+      });
+
+      // Toast Undo
+      document.getElementById('toastUndoBtn').addEventListener('click', undoLastDelete);
+
+      // Export / Backup / Restore
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+      document.getElementById('exportJsonBtn').addEventListener('click', exportJSON);
+      document.getElementById('importJsonBtn').addEventListener('click', () => {
+        document.getElementById('importJsonInput').click();
+      });
+      document.getElementById('importJsonInput').addEventListener('change', handleImportJSON);
+
+      // Clear All Data Modal
+      const clearModal = document.getElementById('confirmClearModal');
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        clearModal.classList.add('open');
+      });
+      document.getElementById('cancelClearBtn').addEventListener('click', () => {
+        clearModal.classList.remove('open');
+      });
+      document.getElementById('confirmClearBtn').addEventListener('click', () => {
+        expenses = [];
+        tripBudget = DEFAULT_BUDGET;
+        saveData();
+        renderAll();
+        clearModal.classList.remove('open');
+        showToast('All data cleared.');
+      });
+      clearModal.addEventListener('click', (e) => {
+        if (e.target.id === 'confirmClearModal') clearModal.classList.remove('open');
+      });
+
+      // Automatic midnight date rollover check (every 60s + when returning to tab)
+      setInterval(() => syncTodayDate(false), 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) syncTodayDate(false);
+      });
+      window.addEventListener('focus', () => syncTodayDate(false));
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
